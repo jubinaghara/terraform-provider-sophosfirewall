@@ -8,6 +8,14 @@ Safety: all objects are named `TF-Live*` / `TFLive*`, addresses are in `10.98.0.
 and only the spare ports `Port3`–`Port6` and `PortF1` are used. Change these in
 `main.tf` if they are in use on your firewall.
 
+The quickest way is `test/live/run.sh`. It builds the provider from this checkout, runs every
+step below with logs in `test/live/logs/`, resets Port3 and checks that nothing is left behind.
+It reads the credentials from `firewall_details.txt` in the repository root through
+`scripts/env.sh`. Pass `--keep` to stop before destroy, `--destroy` to clean up, and
+`--static-routes` to include the static route.
+
+The steps by hand:
+
 ```sh
 export SFOS_ENDPOINT=https://<firewall>:4444 SFOS_API_KEY=<key> SFOS_INSECURE=true
 

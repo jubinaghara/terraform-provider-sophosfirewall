@@ -22,7 +22,7 @@ terraform {
   required_providers {
     sophosfirewall = {
       source  = "jubinaghara/sophosfirewall"
-      version = "~> 23.2"
+      version = "~> 23.3"
     }
   }
 }

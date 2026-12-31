@@ -11,6 +11,7 @@ import (
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/dns"
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/firewall"
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/interfaces"
+	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/intrusionprevention"
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/ips"
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/nat"
 	"github.com/jubinaghara/terraform-provider-sophosfirewall/internal/services/routing"
@@ -45,17 +46,22 @@ var registry = []framework.Registration{
 
 	// Protect > Rules and policies
 	firewall.RuleIPv4,
+	firewall.RuleIPv6,
 	nat.RuleIPv4,
+	nat.RuleIPv6,
 	trafficshaping.Policy,
 
 	// Protect > Intrusion prevention
 	ips.Policy,
+	intrusionprevention.CustomSignature,
 
 	// Protect > Applications
 	application.FilterPolicy,
 
 	// Configure > Network > DHCP
 	dhcp.Server,
+	dhcp.DHCPRelayIPv4,
+	dhcp.DHCPRelayIPv6,
 
 	// Configure > Authentication
 	authentication.UserGroup,
@@ -64,9 +70,13 @@ var registry = []framework.Registration{
 	routing.StaticRouteIPv4,
 	routing.GatewayIPv4,
 	routing.SDWANRouteIPv4,
+	routing.StaticRouteIPv6,
+	routing.GatewayIPv6,
+	routing.SDWANRouteIPv6,
 
 	// Configure > Network > DNS
 	dns.HostEntry,
+	dns.DNSRequestRoute,
 
 	// Protect > Web
 	web.URLGroup,
@@ -75,4 +85,7 @@ var registry = []framework.Registration{
 
 	// System > Profiles
 	administration.Schedule,
+
+	// Configure > Network > ACL Exception Rules
+	firewall.ACLExceptionIPv4,
 }

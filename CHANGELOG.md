@@ -1,3 +1,22 @@
+## 23.3.0 (December 31, 2026)
+
+Adds the next batch of Sophos Firewall REST API resources for network, routing
+and policy configuration.
+
+FEATURES:
+
+* **New Resource / Data Source:** `sophosfirewall_dhcp_relay_ipv4` and `sophosfirewall_dhcp_relay_ipv6`
+* **New Resource / Data Source:** `sophosfirewall_dns_request_route`
+* **New Resource / Data Source:** `sophosfirewall_gateway_ipv6`, `sophosfirewall_static_route_ipv6` and `sophosfirewall_sdwan_route_ipv6`
+* **New Resource / Data Source:** `sophosfirewall_firewall_rule_ipv6` and `sophosfirewall_nat_rule_ipv6`
+* **New Resource / Data Source:** `sophosfirewall_acl_exception_rule_ipv4`
+* **New Resource / Data Source:** `sophosfirewall_ips_custom_signature`
+
+TESTING:
+
+* All new API collections were verified against a live SFOS v23 firewall.
+* Full fake-API and provider schema test suites pass.
+
 ## 23.2.0 (November 23, 2026)
 
 Adds the security policies that firewall rules apply, which configuration telemetry shows

@@ -117,9 +117,46 @@ func Collections() map[string]sfostest.Collection {
 		"/administration/schedules": {Defaults: map[string]any{"description": ""}},
 
 		// IPS policies; the rule lists are stored and returned as sent.
-		"/intrusion-prevention/policies": {Defaults: map[string]any{"description": ""}},
-		"/traffic-shaping/policies":      {Defaults: map[string]any{"description": ""}},
-		"/application/policies":          {OnCreate: appPolicyDefaults},
+		"/intrusion-prevention/policies":          {Defaults: map[string]any{"description": ""}},
+		"/intrusion-prevention/custom-signatures": {},
+		"/traffic-shaping/policies":               {Defaults: map[string]any{"description": ""}},
+		"/application/policies":                   {OnCreate: appPolicyDefaults},
+
+		// DHCP relays
+		"/network/dhcp/relays/ipv4": {},
+		"/network/dhcp/relays/ipv6": {},
+
+		// DNS request routes
+		"/network/dns/request-routes": {},
+
+		// IPv6 routing
+		"/routing/gateways/custom/ipv6":       {OnCreate: gatewayHealthCheckDefaults},
+		"/routing/static-unicast-routes/ipv6": {Defaults: map[string]any{"metric": 0}},
+		"/sd-wan/routes/ipv6": rule(map[string]any{
+			"enabled":       true,
+			"applications":  map[string]any{"any": true},
+			"usersOrGroups": map[string]any{"any": true},
+		}),
+
+		// IPv6 firewall rules
+		"/firewall/rules/ipv6": rule(map[string]any{
+			"logTraffic": false,
+			"securityFeatures": map[string]any{
+				"scanHttpAndDecryptedHttps": false, "zeroDayProtection": false, "scanFtp": false, "webProxy": false,
+				"decryptHTTPSWebProxyMode": false, "blockQuicProtocol": false, "webCategoryBasedQosPolicy": false,
+				"applicationBasedQosPolicy": false, "scanWithNdrActiveThreatIntelligence": false,
+			},
+			"emailScanning": map[string]any{"smtp": false, "smtps": false, "imap": false, "imaps": false, "pop3": false, "pop3s": false},
+		}),
+
+		// IPv6 NAT rules
+		"/nat/rules/ipv6": rule(map[string]any{
+			"linkedFirewallRule":  map[string]any{"name": "none"},
+			"loadBalancingMethod": "roundRobin",
+		}),
+
+		// ACL exception rules
+		"/acl-exception-rules/ipv4": {},
 	}
 }
 

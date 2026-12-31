@@ -91,6 +91,20 @@ Add `addressgroups.IPv4Group` to `internal/provider/registry.go`.
 * Add `examples/resources/sophosfirewall_ipv4_group/resource.tf` and `import.sh`.
 * Run `make fmt docs check`.
 
+## Helper scripts
+
+| Script | Purpose |
+|--------|---------|
+| `python -I scripts/spec.py web/policies [post\|patch\|get\|list]` | compact outline of an endpoint from the OpenAPI spec |
+| `scripts/sfos.sh get\|names\|keys\|post\|patch\|delete\|sweep` | probe the real API (credentials from `firewall_details.txt` via `scripts/env.sh`) |
+| `scripts/dev-build.sh` | build the provider and a `dev_overrides` CLI config |
+| `test/live/run.sh` | full create / update / destroy cycle on a live firewall |
+| `test/move/run.sh` | live check of rule positioning |
+| `scripts/release.sh` | publish a release to the Terraform Registry |
+
+`.claude/skills/sfos-provider/SKILL.md` collects the conventions and the firewall
+behaviour found while live-testing (the spec is not always right).
+
 ## Guidelines
 
 * **Expand** must leave unknown and null values unset (`framework.StringPtr`
